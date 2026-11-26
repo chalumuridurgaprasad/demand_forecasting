@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Demand Forecasting</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div><span class="eyebrow">RETAIL INTELLIGENCE</span><h1>Demand Forecasting</h1><p>Predict product demand. Make smarter inventory decisions.</p></div><div class="live"><i></i> Forecast workspace</div></header>
+<main>
+<section class="toolbar"><button id="demoBtn" class="primary">Load demo data</button><label class="upload">Upload sales CSV<input id="csvFile" type="file" accept=".csv"></label><span id="status">Load demo data or upload your own CSV to begin.</span></section>
+<section class="metrics">
+<div class="metric"><span>Records</span><strong id="records">—</strong><small>valid sales rows</small></div>
+<div class="metric"><span>Products</span><strong id="productCount">—</strong><small>tracked items</small></div>
+<div class="metric"><span>Total units sold</span><strong id="totalSales">—</strong><small>historical demand</small></div>
+<div class="metric"><span>Daily average</span><strong id="dailyAvg">—</strong><small>units per day</small></div>
+</section>
+<section class="panel"><div class="section-head"><div><span class="eyebrow">PREDICTION ENGINE</span><h2>Generate a product forecast</h2><p>Choose an item and a planning horizon.</p></div></div>
+<div class="controls"><label>Product<select id="productSelect"><option value="">Load data first</option></select></label><label>Forecast horizon<select id="horizon"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></label><button id="forecastBtn" class="primary">Run forecast →</button></div>
+<div id="chartWrap"><canvas id="chart" width="1000" height="300"></canvas><div id="empty" class="empty">Your demand trend and forecast will appear here.</div></div>
+<div class="legend"><span><i class="hist"></i> Historical sales</span><span><i class="pred"></i> Forecast demand</span></div></section>
+<section class="lower">
+<div class="panel"><span class="eyebrow">MODEL VALIDATION</span><h2>Accuracy metrics</h2><div class="metric-row"><span>RMSE</span><strong id="rmse">—</strong></div><div class="metric-row"><span>MAPE</span><strong id="mape">—</strong></div><p class="muted" id="metricNote">Metrics are calculated on a held-out historical test period.</p></div>
+<div class="panel"><span class="eyebrow">INVENTORY PLANNING</span><h2>Suggested stock</h2><p class="muted">Forecast demand plus 15% safety stock buffer.</p><div id="stockSummary" class="stock">Run a forecast to see recommendations.</div></div>
+</section>
+<section class="panel"><span class="eyebrow">DATA QUALITY & DRIVERS</span><h2>Sales context</h2><div class="driver-grid"><div><span>Promotion days</span><strong id="promos">—</strong></div><div><span>Holiday days</span><strong id="holidays">—</strong></div><div><span>History range</span><strong id="dateRange">—</strong></div></div><p class="muted">Include promotion and holiday flags in your CSV to review demand drivers. For planned campaigns, add future event regressors in a next model iteration.</p></section>
+</main><footer>Retail Demand Forecasting • FastAPI + SARIMA • Educational project</footer><script src="/static/app.js"></script></body></html>
